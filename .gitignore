@@ -104,3 +104,6 @@ temp/
 
 # Auth system specific
 auth-system.zip
+auth-system/node_modules
+actions-runner/
+_work/

@@ -1,0 +1,11 @@
+services:
+  auth-system:
+    build:
+      context: ./auth-system
+      dockerfile: Dockerfile
+    container_name: nextjs-auth-system
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
