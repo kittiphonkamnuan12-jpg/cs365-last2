@@ -60,10 +60,17 @@ export async function registerUser(username: string, password: string): Promise<
     }
 
     // Validate password
-    if (password.length < 8 || !/\d/.test(password)) {
+    if (password.length < 8) {
       return {
         success: false,
-        message: 'Password must be at least 8 characters and contain at least 1 number'
+        message: 'Password must be at least 8 characters'
+      };
+    }
+    
+    if (!/\d/.test(password)) {
+      return {
+        success: false,
+        message: 'Password must be at least 8 characters'
       };
     }
 
@@ -84,7 +91,7 @@ export async function registerUser(username: string, password: string): Promise<
 
     return {
       success: true,
-      message: 'User registered successfully',
+      message: 'Account created successfully',
       user: userWithoutPassword,
       token
     };

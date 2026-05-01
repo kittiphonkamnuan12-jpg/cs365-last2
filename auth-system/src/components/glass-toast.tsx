@@ -20,9 +20,13 @@ export function GlassToast({ type, message, onClose }: GlassToastProps) {
 
   return (
     <div
-      className="relative flex items-center gap-3 px-4 py-3 rounded-2xl min-w-[300px] max-w-[400px]"
+      className={`relative flex items-center gap-3 px-4 py-3 rounded-2xl min-w-[300px] max-w-[400px] ${
+        type === "success" ? "bg-green-50" : "bg-red-50"
+      }`}
       style={{
-        background: "linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)",
+        background: type === "success" 
+          ? "linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%)"
+          : "linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
         border: "1px solid rgba(255,255,255,0.18)",
@@ -31,6 +35,10 @@ export function GlassToast({ type, message, onClose }: GlassToastProps) {
           inset 0 1px 1px rgba(255,255,255,0.15),
           inset 0 -1px 1px rgba(0,0,0,0.1)
         `,
+        zIndex: 50,
+        position: 'relative',
+        opacity: 1,
+        transform: 'translateX(0)'
       }}
     >
       {/* Icon */}

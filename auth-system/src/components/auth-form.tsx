@@ -32,16 +32,28 @@ export function AuthForm({ onSuccess, onError }: AuthFormProps) {
     e.preventDefault();
     setTouched({ username: true, password: true, confirmPassword: true });
 
-    if (!usernameValid || !passwordValid) {
-      onError("Please fill in all fields correctly");
-      return;
-    }
+    // Use a small timeout to ensure state updates are processed
+    setTimeout(() => {
+      const currentUsernameValid = formData.username.length >= 3;
+      const currentPasswordValid = formData.password.length >= 8 && /\d/.test(formData.password);
+      const currentPasswordsMatch = formData.password === formData.confirmPassword;
 
-    if (!isLogin && !passwordsMatch) {
-      onError("Passwords do not match");
-      return;
-    }
+      if (!currentUsernameValid || !currentPasswordValid) {
+        onError("Please fill in all fields correctly");
+        return;
+      }
 
+      if (!isLogin && !currentPasswordsMatch) {
+        onError("Passwords do not match");
+        return;
+      }
+
+      // If validation passes, proceed with API call
+      performApiCall();
+    }, 0);
+  };
+
+  const performApiCall = async () => {
     setIsLoading(true);
 
     try {

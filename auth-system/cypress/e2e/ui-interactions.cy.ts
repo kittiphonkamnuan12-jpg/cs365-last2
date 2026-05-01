@@ -71,12 +71,15 @@ describe('UI Interactions', () => {
 
   it('should display toast notifications with proper styling', () => {
     // Trigger an error to show toast
+    cy.get('input#username').type('testuser')
+    cy.get('input#password').type('wrongpassword')
     cy.get('button').contains('Login').click()
     
     // Wait for toast to appear and check it's visible
     cy.get('.fixed.top-6.right-6.z-50', { timeout: 10000 }).should('be.visible')
     cy.get('.fixed.top-6.right-6.z-50').find('.relative.flex.items-center.gap-3').should('be.visible')
     cy.get('.fixed.top-6.right-6.z-50').find('.rounded-2xl').should('be.visible')
+    cy.get('.fixed.top-6.right-6.z-50').find('.bg-red-50').should('be.visible')
     cy.get('.fixed.top-6.right-6.z-50').find('button').find('svg').should('be.visible')
   })
 
@@ -95,12 +98,19 @@ describe('UI Interactions', () => {
   it('should show loading states during form submission', () => {
     cy.get('input#username').type('testuser')
     cy.get('input#password').type('password123')
-    cy.get('button').contains('Login').click()
+    
+    // Intercept the request to delay it and ensure loading state is visible
+    cy.intercept('POST', '/api/auth/login', {
+      body: { success: false, message: 'Invalid username or password' },
+      delay: 1000
+    }).as('loginRequest')
+    
+    cy.get('button[type="submit"]').contains('Login').click()
   
-    // Check for loading state - wait a bit for the loading state to appear
-    cy.wait(500)
-    cy.get('button').contains('Login').should('be.disabled')
-    cy.get('button').contains('Login').find('svg').should('be.visible')
+    // Check for loading state
+    cy.get('button[type="submit"]').contains('Processing...').should('be.visible')
+    cy.get('button[type="submit"]').find('svg').should('be.visible')
+    cy.get('button[type="submit"]').should('be.disabled')
   })
 
   it('should have proper accessibility attributes', () => {
