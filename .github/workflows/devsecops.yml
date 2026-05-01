@@ -76,5 +76,7 @@ jobs:
 
       - name: Deploy with Docker Compose
         run: |
-          docker-compose down
+          docker stop nextjs-auth-system || true
+          docker rm -f nextjs-auth-system || true
+          docker-compose down --remove-orphans
           docker-compose up -d --build
