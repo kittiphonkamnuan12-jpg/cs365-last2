@@ -1,5 +1,16 @@
 /// <reference types="cypress" />
 
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      register(username: string, password: string): Chainable<void>
+      login(username: string, password: string): Chainable<void>
+      clearDatabase(): Chainable<void>
+      waitForToast(type: 'success' | 'error'): Chainable<void>
+    }
+  }
+}
+
 // Custom command for user registration
 Cypress.Commands.add('register', (username: string, password: string) => {
   cy.get('input#username').clear().type(username)
